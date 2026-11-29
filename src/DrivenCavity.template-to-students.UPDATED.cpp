@@ -11,8 +11,8 @@
 using namespace std;
 
 /************* Following are fixed parameters for array sizes **************/
-#define imax 33     /* Number of points in the x-direction (use odd numbers only) */
-#define jmax 33     /* Number of points in the y-direction (use odd numbers only) */
+#define imax 129     /* Number of points in the x-direction (use odd numbers only) */
+#define jmax 129     /* Number of points in the y-direction (use odd numbers only) */
 #define neq 3       /* Number of equation to be solved ( = 3: mass, x-mtm, y-mtm) */
 
 /**********************************************/
@@ -50,11 +50,11 @@ using namespace std;
   const int residualOut = 10;           /* Number of timesteps between residual output */
 
   const double cfl  = 0.9;              /* CFL number used to determine time step */
-  const double Cx = 0.007812;               /* Parameter for 4th order artificial viscosity in x */
-  const double Cy = 0.007812;               /* Parameter for 4th order artificial viscosity in y */
+  const double Cx = 0.01;               /* Parameter for 4th order artificial viscosity in x */
+  const double Cy = 0.01;               /* Parameter for 4th order artificial viscosity in y */
   const double toler = 1.e-10;          /* Tolerance for iterative residual convergence */
   const double rkappa = 0.1;            /* Time derivative preconditioning constant */
-  const double Re = 100.0;              /* Reynolds number = rho*Uinf*L/rmu */
+  const double Re = 10.0;              /* Reynolds number = rho*Uinf*L/rmu */
   const double pinf = 0.801333844662;   /* Initial pressure (N/m^2) -> from MMS value at cavity center */
   const double uinf = 1.0;              /* Lid velocity (m/s) */
   const double rho = 1.0;               /* Density (kg/m^3) */

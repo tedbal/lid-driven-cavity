@@ -6,6 +6,8 @@ import pandas as pd
 from matplotlib.ticker import FuncFormatter
 import re
 import sys
+import os
+from foamlib import FoamCase
 
 # convert all columns in a df to numeric
 def convert_all_numeric(df):
@@ -106,6 +108,24 @@ def read_solution(datafile, n=-1):
     df = pd.DataFrame(blocks[n], columns=columns)
     df = convert_all_numeric(df)
     return df
+
+# define a function to read a foam solution
+def read_foam(datadir):
+    # get the directories to read and the p, u fields
+    foamcase = FoamCase(datadir)[-1]
+    p = foamcase["p"].internal_field
+    u = foamcase["U"].internal_field
+
+    # read in the centers
+    centerscase = FoamCase(os.path.join(datadir, ".."))[-1]
+    C = np.asarray(centerscase.cell_centers().internal_field)
+
+    # combine as a single df
+    df = pd.DataFrame({'x': C[:,0], 'y': C[:,1], 'z': C[:,2],
+                       'p': p, 'u': u[:,0], 'v': u[:,1], 'w': u[:,2]})
+    return df
+    
+
 
 # define a function to read the iterative convergence history
 def read_convergence_history(datafile):
@@ -243,6 +263,7 @@ if __name__ == "__main__":
     historyfile = f"{datapath}/history.dat"
     resultsfile = f"{datapath}/cavity.dat"
     paramsfile  = f"{datapath}/parameters.dat"
+    foampath = "foam/161res/"
 
     # read the parameters
     params = read_parameters(paramsfile)
@@ -260,3 +281,4 @@ if __name__ == "__main__":
     # plot the discretization error (if applicable)
     if "dep" in res.columns:
         plot_de(res, nx, ny)
+
