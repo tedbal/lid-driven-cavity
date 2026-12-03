@@ -184,9 +184,10 @@ def plot_solution(res, nx, ny, savefile=None, axes=None, streamlines=True):
 
     # plot streamlines (if applicable)
     U = np.sqrt(np.square(u) + np.square(v))
+    U = 0.4 * U / np.max(U)
     if streamlines:
-        ax2.streamplot(x[:,0], y[0,:], u, v, color='k', linewidth=U, density=0.7, broken_streamlines=False)
-        ax3.streamplot(x[:,0], y[0,:], u, v, color='k', linewidth=U, density=0.7, broken_streamlines=False)
+        ax2.streamplot(x[:,0], y[0,:], u, v, color='k', linewidth=U, density=0.5, broken_streamlines=False)
+        ax3.streamplot(x[:,0], y[0,:], u, v, color='k', linewidth=U, density=0.5, broken_streamlines=False)
 
     # format the plot
     ax1.set_ylabel("y [m]")
